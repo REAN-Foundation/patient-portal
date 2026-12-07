@@ -49,7 +49,6 @@ jobs:
           aws s3 cp s3://${{ secrets.ENV_FILE_BUCKET_PATH }}/.env ./.env
 
       - name: Extract ORIGIN from env file
-        shell: bash
         run: |
           ORIGIN=$(grep '^ORIGIN=' ./.env | cut -d= -f2-)
           echo "ORIGIN=$ORIGIN" >> "$GITHUB_ENV"
